@@ -1,0 +1,57 @@
+
+{% extends "loans/base.html" %}
+
+{% block title %}Loan Details | BrightBank{% endblock %}
+
+{% block content %}
+
+<div class="card detail-card">
+
+    <a href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Loan Application #{{ application.id }}</h1>
+
+    <p>
+        Current Status:
+
+        <span class="status {{ application.status|lower }}">
+            {{ application.get_status_display }}
+        </span>
+    </p>
+
+    <hr>
+
+    <h3>Loan Amount</h3>
+    <p>₹{{ application.loan_amount }}</p>
+
+    <h3>Loan Tenure</h3>
+    <p>{{ application.tenure_months }} Months</p>
+
+    <h3>Monthly Income</h3>
+    <p>₹{{ application.monthly_income }}</p>
+
+    <h3>Loan Purpose</h3>
+    <p>{{ application.purpose }}</p>
+
+    <h3>Application Date</h3>
+    <p>{{ application.applied_at|date:"d M Y, h:i A" }}</p>
+
+    {% if application.reviewed_at %}
+
+        <h3>Reviewed Date</h3>
+        <p>{{ application.reviewed_at|date:"d M Y, h:i A" }}</p>
+
+    {% endif %}
+
+    {% if application.admin_note %}
+
+        <h3>Admin Remarks</h3>
+        <p>{{ application.admin_note }}</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+
+{% extends "loans/base.html" %}
+
+{% block title %}Review Loan | BrightBank{% endblock %}
+
+{% block content %}
+
+<div class="form-card wide">
+
+    <h1>Review Loan Application</h1>
+
+    <hr>
+
+    <h3>Customer Details</h3>
+
+    <p>
+        Customer: {{ application.customer.username }}
+    </p>
+
+    <p>
+        Loan Amount: ₹{{ application.loan_amount }}
+    </p>
+
+    <p>
+        Monthly Income: ₹{{ application.monthly_income }}
+    </p>
+
+    <p>
+        Tenure: {{ application.tenure_months }} Months
+    </p>
+
+    <p>
+        Purpose: {{ application.purpose }}
+    </p>
+
+    <hr>
+
+    <h3>Review Application</h3>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="field">
+
+                <label>{{ field.label }}</label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+
+                    <small class="error">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="button full">
+            Submit Decision
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
