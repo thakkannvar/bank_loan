@@ -14,7 +14,11 @@ SECRET_KEY = os.getenv(
 
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "bank-loan-2wsvrtpn2-kirans-projects-850b7aef.vercel.app",
+]
 
 
 INSTALLED_APPS = [
